@@ -23,7 +23,7 @@ function Home() {
     h('div', { class: 'map' }, h('div', { class: 'islands' }, UNITS.map(u => {
       const ls = LESSONS.filter(l => l.u === u.n), st = ls.flatMap(l => l.scenes.map((s, i) => Save.stars(`${l.id}_${i}`))).reduce((a, c) => a + c, 0), max = ls.flatMap(l => l.scenes.filter(s => s.t === 'play' || s.t === 'chal')).length * 3;
       const done = ls.every(l => Save.sticker(l.id));
-      return h('a', { href: '#u' + u.n, class: 'island', style: { textDecoration: 'none', color: 'inherit', borderBottom: `10px solid ${u.color}` } }, done ? h('span', { class: 'flag' }, '🚩') : null, h('div', { class: 'bot bob', html: botSVG(u.cast, 'happy') }), h('span', { class: 'no', style: { background: u.color } }, `${u.n}단원`), h('div', { class: 'nm' }, u.name), h('div', { class: 'st' }, `⭐ ${st} / ${max}`));
+      return h('a', { href: '#u' + u.n, class: 'island', style: { textDecoration: 'none', color: 'inherit', borderBottom: `10px solid ${u.color}` } }, done ? h('span', { class: 'flag' }, '🚩') : null, h('div', { class: 'bot bob', html: botSVG(u.cast, 'happy') }), h('span', { class: 'no', style: { background: `color-mix(in srgb, ${u.color} 62%, #000)` } }, `${u.n}단원`), h('div', { class: 'nm' }, u.name), h('div', { class: 'st' }, `⭐ ${st} / ${max}`));
     }))),
     h('p', { class: 'muted center mt' }, '🔊 소리 켜기/끄기 · ⭐ 스티커북 · 차시 안의 👩‍🏫 버튼으로 교사용 정답과 지도 메모를 볼 수 있어요.')));
   Voice.say('아이비와 AI 탐험! 섬을 골라요.');

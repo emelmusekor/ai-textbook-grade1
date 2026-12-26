@@ -133,6 +133,10 @@ function dnd(root, onDrop) {
     if (sel && z && t !== sel) { const s = sel; select(null); onDrop(s, z); return; }
     if (t && !t.dataset.lock) select(sel === t ? null : t);
   });
+  // 키보드로도 고르고 놓기
+  const focusable = () => $$('[data-tile],[data-zone]', root).forEach(x => { if (!x.hasAttribute('tabindex')) { x.tabIndex = 0; x.setAttribute('role', 'button'); } });
+  new MutationObserver(focusable).observe(root, { childList: true, subtree: true }); setTimeout(focusable);
+  root.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-tile],[data-zone]')) { e.preventDefault(); e.target.click(); } });
   root.addEventListener('pointerdown', e => {
     const t = e.target.closest('[data-tile]'); if (!t || t.dataset.lock) return;
     const sx = e.clientX, sy = e.clientY; let g = null, over = null;
