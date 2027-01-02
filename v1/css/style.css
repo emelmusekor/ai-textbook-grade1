@@ -6,6 +6,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
+body{word-break:keep-all;overflow-wrap:break-word}
 body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:20px;line-height:1.5;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer}
 img{max-width:100%;display:block;-webkit-user-drag:none;user-select:none}
