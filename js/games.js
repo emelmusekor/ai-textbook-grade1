@@ -184,7 +184,7 @@ G.Code = cfg => ctx => {
   const HC = { red: '#ff5a5a', orange: '#ff9a1f', yellow: '#ffc531', green: '#2bb45a', blue: '#2f8cff' }, HN = { red: '빨간', orange: '주황', yellow: '노란', green: '초록', blue: '파란' };
   function load() {
     const lv = L[li]; body.innerHTML = ''; lvTag.textContent = `${li + 1}단계 / ${L.length}  ·  ${lv.name || ''}`;
-    if (lv.order) body.append(h('div', { class: 'ticket', style: { marginBottom: '10px', fontSize: '20px' } }, '📮 배달 순서: ', lv.order.map((c, k) => h('b', { style: { color: HC[c], marginRight: '10px' } }, `${k + 1}. ${HN[c]} 집`)), h('div', { class: 'muted' }, '집에 도착하면 📨 블록으로 배달해요')));
+    if (lv.order) body.append(h('div', { class: 'ticket', style: { marginBottom: '10px', fontSize: '20px' } }, '📮 배달 순서: ', lv.order.map((c, k) => h('b', { style: { color: { red: '#d11f1f', orange: '#b06100', yellow: '#8a6200', green: '#208643', blue: '#1268dd' }[c], marginRight: '10px' } }, `${k + 1}. ${HN[c]} 집`)), h('div', { class: 'muted' }, '집에 도착하면 📨 블록으로 배달해요')));
     const brd = h('div', { class: 'board', style: { gridTemplateColumns: `repeat(${lv.w},minmax(0,1fr))` } });
     const isRock = (x, y) => (lv.rocks || []).some(([a, b]) => a === x && b === y);
     for (let y = 0; y < lv.h; y++) for (let x = 0; x < lv.w; x++) {

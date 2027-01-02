@@ -280,7 +280,7 @@ G.Charade = cfg => ctx => {
   hide.onclick = () => { open = false; paint(); };
   got.onclick = () => { if (!cur) return; clearInterval(tm); open = true; paint(); ctx.hit(cd); n++; tag.textContent = `맞힌 낱말 ${n}`; Voice.say(`정답은 ${cur}! ${Math.floor((Date.now() - t0) / 1000)}초 만에 맞혔어요.`); cur = null; if (n === 3) setTimeout(() => ctx.done('설명을 잘 듣고 맞혔어요!', 3), 1500); };
   const tips = cfg.kind === 'animal' ? ['울음소리는?', '흉내 내는 말은?', '자주 하는 행동 소리는?'] : ['어떻게 생겼나요?', '어디에서 볼 수 있나요?', '무엇을 할 때 쓰나요?', '어떤 특징이 있나요?'];
-  S.append(h('div', { class: 'grid2' }, h('div', {}, cd, clock), h('div', {}, h('div', { class: 'ticket', style: { fontSize: '20px' } }, h('b', {}, cfg.kind === 'animal' ? '🐾 흉내는 이렇게!' : '💬 설명은 이렇게!'), h('ul', {}, tips.map(t => h('li', {}, t))), h('div', { style: { color: 'var(--coral)' } }, '약속: 정답 낱말은 말하지 않아요.')))), h('div', { class: 'row mt' }, draw, hide, got));
+  S.append(h('div', { class: 'grid2' }, h('div', {}, cd, clock), h('div', {}, h('div', { class: 'ticket', style: { fontSize: '20px' } }, h('b', {}, cfg.kind === 'animal' ? '🐾 흉내는 이렇게!' : '💬 설명은 이렇게!'), h('ul', {}, tips.map(t => h('li', {}, t))), h('div', { style: { color: 'var(--coral-d)' } }, '약속: 정답 낱말은 말하지 않아요.')))), h('div', { class: 'row mt' }, draw, hide, got));
   paint(); ctx.cleanup = () => clearInterval(tm);
 };
 G.Dice = cfg => ctx => {
