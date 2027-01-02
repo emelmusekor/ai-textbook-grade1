@@ -23,6 +23,7 @@ h1,h2,h3,.disp{font-family:var(--disp);font-weight:400;margin:0;letter-spacing:.
 .bar .ttl h1{font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip-u{font-family:var(--disp);color:#fff;border-radius:999px;padding:2px 14px;font-size:18px;white-space:nowrap}
 .ibtn{width:52px;height:52px;border-radius:16px;background:#eef5ff;font-size:24px;display:flex;align-items:center;justify-content:center;flex:none}
+.bar a{color:inherit;text-decoration:none}
 .ibtn:active{transform:scale(.92)}
 .ibtn.on{background:var(--ink);color:#fff}
 .starcount{font-family:var(--disp);font-size:22px;background:#fff6d6;border-radius:999px;padding:4px 14px;white-space:nowrap}
